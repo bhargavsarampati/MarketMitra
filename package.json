@@ -13,6 +13,7 @@
     "test": "python -m unittest discover -s backend/tests && npm test -w frontend",
     "test:ui": "npm run test:ui -w frontend",
     "test:rate-limit-ui": "node frontend/tests/rate-limit-browser.mjs",
+    "test:auth-ui": "node frontend/tests/auth-browser.mjs",
     "monitoring:setup": "node scripts/setup-monitoring.mjs",
     "monitoring:start": "docker compose -f monitoring/compose.yaml up -d",
     "monitoring:stop": "docker compose -f monitoring/compose.yaml down",
