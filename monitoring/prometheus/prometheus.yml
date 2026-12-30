@@ -1,0 +1,42 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    app: marketmitra
+    environment: production
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+
+  - job_name: marketmitra-api
+    scheme: https
+    metrics_path: /metrics
+    scrape_timeout: 10s
+    authorization:
+      type: Bearer
+      credentials_file: /run/secrets/metrics_token
+    static_configs:
+      - targets: [marketmitra-api-8bxd.onrender.com]
+
+  - job_name: marketmitra-web
+    metrics_path: /probe
+    scrape_interval: 60s
+    scrape_timeout: 45s
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - https://marketmitra-phi.vercel.app/
+          - https://marketmitra-api-8bxd.onrender.com/readyz
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

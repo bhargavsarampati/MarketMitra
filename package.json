@@ -1,0 +1,24 @@
+{
+  "name": "marketmitra",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "start": "node backend/launch.mjs",
+    "dev": "node dev.mjs",
+    "test": "python -m unittest discover -s backend/tests && npm test -w frontend",
+    "test:ui": "npm run test:ui -w frontend",
+    "test:rate-limit-ui": "node frontend/tests/rate-limit-browser.mjs",
+    "monitoring:setup": "node scripts/setup-monitoring.mjs",
+    "monitoring:start": "docker compose -f monitoring/compose.yaml up -d",
+    "monitoring:stop": "docker compose -f monitoring/compose.yaml down",
+    "monitoring:check": "docker compose -f monitoring/compose.yaml run --rm --no-deps --entrypoint promtool prometheus check config /etc/prometheus/prometheus.yml"
+  },
+  "devDependencies": {
+    "supabase": "3.8.0"
+  }
+}

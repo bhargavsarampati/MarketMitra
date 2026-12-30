@@ -1,0 +1,353 @@
+.seller-tools,
+.tool-button,
+.catalog-item,
+.catalog-buttons,
+.catalog-current,
+.catalog-confirm,
+.catalog-saved,
+.promo-themes,
+.promo-formats,
+.promo-export,
+.promo-deal > strong,
+.promo-fit,
+.promo-total {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.seller-tools {
+  flex-shrink: 0;
+}
+.tool-button {
+  background: white;
+  border: 1px solid #dddcd7;
+  height: 39px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tool-button svg,
+.catalog .link svg,
+.promo svg {
+  width: 16px;
+  height: 16px;
+}
+.tool-button:hover {
+  border-color: #e78d59;
+}
+dialog:has(.catalog) {
+  width: min(94vw, 590px);
+}
+.catalog,
+.promo-settings,
+.promo-deal {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.catalog-current {
+  padding: 13px;
+  background: #faf7f2;
+  border-radius: 14px;
+  gap: 13px;
+}
+.catalog-current img,
+.catalog-current > svg {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: none;
+}
+.catalog-current > svg {
+  padding: 14px;
+  color: #b9450d;
+  background: #ffead8;
+}
+.catalog-current > div:first-of-type,
+.catalog-item > div {
+  flex: 1;
+  min-width: 0;
+}
+.catalog strong {
+  font-size: 14px;
+}
+.catalog small {
+  display: block;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.catalog-buttons {
+  flex-direction: column;
+  gap: 6px;
+}
+.catalog .primary {
+  font-size: 13px;
+  padding: 0 13px;
+  height: 37px;
+}
+.catalog .catalog-saved {
+  display: flex;
+  color: #15704d;
+}
+.catalog-find {
+  position: relative;
+}
+.catalog-find svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 13px;
+  color: var(--muted);
+}
+.catalog-find input:not([type='checkbox']) {
+  padding-left: 40px;
+  margin: 0;
+}
+.catalog-list {
+  max-height: 38dvh;
+  overflow: auto;
+}
+.catalog-item {
+  border-top: 1px solid #eee9e3;
+  padding: 13px 0;
+}
+.catalog-item .link {
+  flex: none;
+}
+.catalog-confirm {
+  background: #fff3e9;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-radius: 10px;
+}
+.catalog-confirm small {
+  flex: 1 0 100%;
+}
+.catalog-confirm button {
+  font-size: 13px;
+  padding: 5px;
+}
+dialog:has(.promo) {
+  width: min(94vw, 950px);
+  overscroll-behavior: contain;
+}
+.promo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.promo-view {
+  border-radius: 14px;
+  background: #f4f3f0;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+.promo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  position: relative;
+  min-height: 300px;
+}
+.promo-frame canvas {
+  max-height: min(53dvh, 476px);
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  box-shadow: 0 6px 24px #33271624;
+}
+.promo-frame span {
+  position: absolute;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.promo-view small,
+.promo-settings small {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.promo-settings {
+  gap: 13px;
+  align-content: center;
+}
+.promo-settings label,
+.promo-settings strong,
+.promo-fit {
+  font-size: 13px;
+}
+.promo-settings input:not([type='checkbox']) {
+  margin-top: 6px;
+  height: 38px;
+  font-size: 14px;
+}
+.promo-settings .pair {
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.promo-formats {
+  background: #f3f2ef;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+.promo-formats button {
+  flex: 1;
+  font-size: 13px;
+  height: 34px;
+  gap: 7px;
+  border-radius: 8px;
+}
+.promo-formats i {
+  border: 1.5px solid;
+  border-radius: 3px;
+}
+.promo-formats [aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 4px #43312420;
+  color: #b53e09;
+}
+.promo-themes {
+  gap: 11px;
+}
+.promo-themes button {
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.promo-themes button[aria-pressed='true'] {
+  outline: 2px solid #362e29;
+  outline-offset: 2px;
+}
+.promo-themes small {
+  margin-left: auto;
+}
+.promo-deal {
+  border: 1px solid #e6ded7;
+  border-radius: 12px;
+  padding: 14px;
+  gap: 10px;
+  background: #fdfaf6;
+}
+.promo-deal svg {
+  color: var(--accent);
+}
+.promo-total {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.promo-total b {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  margin-left: 4px;
+}
+.promo-total span + span {
+  font-weight: 600;
+  color: #17694e;
+}
+.promo-export button {
+  flex: 1;
+  font-size: 13px;
+  padding: 0 6px;
+}
+.promo button:disabled,
+.catalog button:disabled {
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .workbench .intro {
+    flex-wrap: wrap;
+    gap: 10px;
+    height: auto;
+    padding: 17px 0;
+  }
+  .workbench .seller-tools {
+    width: 100%;
+    gap: 6px;
+  }
+  .workbench .seller-tools button {
+    flex: 1 1 auto;
+    padding: 0 5px;
+    height: 36px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .workbench .seller-tools svg {
+    width: 15px;
+  }
+  .promo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .promo-view {
+    padding: 13px;
+    gap: 9px;
+  }
+  .promo-frame {
+    min-height: 180px;
+  }
+  .promo-frame canvas {
+    max-height: 310px;
+  }
+  .modal:has(.promo) {
+    padding: 16px;
+  }
+  .modal:has(.promo) > .row:first-child {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 12px 0;
+    z-index: 3;
+    margin-top: -12px;
+  }
+  .promo-export {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 8px 0;
+  }
+  .promo-formats button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .catalog-current {
+    flex-wrap: wrap;
+  }
+  .catalog-buttons {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 370px) {
+  .workbench .seller-tools button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .workbench .seller-tools svg {
+    width: 13px;
+  }
+  .promo-export button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .promo-themes {
+    gap: 8px;
+  }
+  .promo-themes small {
+    display: none;
+  }
+  .catalog-item .link svg {
+    display: none;
+  }
+}

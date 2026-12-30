@@ -1,0 +1,11 @@
+apiVersion: 1
+datasources:
+  - name: MarketMitra Prometheus
+    uid: marketmitra-prometheus
+    type: prometheus
+    access: proxy
+    url: http://${PROMETHEUS_ADDRESS}
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 30s

@@ -1,0 +1,54 @@
+groups:
+  - name: marketmitra
+    rules:
+      - alert: MarketMitraMetricsUnavailable
+        expr: up{job="marketmitra-api"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: MarketMitra API metrics cannot be scraped
+          description: Check Render health, METRICS_TOKEN, and the Prometheus scrape target.
+
+      - alert: MarketMitraSiteUnavailable
+        expr: probe_success{job="marketmitra-web"} == 0 or up{job="marketmitra-web"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: MarketMitra frontend or database readiness check is failing
+          description: "Inspect {{ $labels.instance }} and the Vercel, Render, and Supabase service status."
+
+      - alert: MarketMitraHighErrorRate
+        expr: |
+          (sum(rate(marketmitra_http_requests_total{job="marketmitra-api",route=~"/api/.*",status=~"5.."}[5m]))
+          / clamp_min(sum(rate(marketmitra_http_requests_total{job="marketmitra-api",route=~"/api/.*"}[5m])), 0.001) > 0.05)
+          and sum(increase(marketmitra_http_requests_total{job="marketmitra-api",route=~"/api/.*"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 5% of API requests are failing
+          description: Check API logs and Groq or Supabase availability. At least 20 requests in five minutes are required.
+
+      - alert: MarketMitraSlowInteractiveRequests
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(marketmitra_http_request_duration_seconds_bucket{
+          job="marketmitra-api",route=~"/api/.*",route!~"/api/(generate|extend|regenerate|refine|analyze|check-groq)"}[5m]))) > 2
+          and sum(increase(marketmitra_http_requests_total{job="marketmitra-api",route=~"/api/.*",
+          route!~"/api/(generate|extend|regenerate|refine|analyze|check-groq)"}[5m])) >= 20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Interactive API p95 latency exceeds two seconds
+          description: AI generation routes are excluded. Check database connection pressure and Render resources.
+
+      - alert: MarketMitraDatabasePoolSaturated
+        expr: marketmitra_db_pool_waiting{job="marketmitra-api"} > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Requests are waiting for Supabase database connections
+          description: Check slow queries and connection limits before changing the pool size.

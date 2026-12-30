@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.local/
+.env
+.env.local
+.env.*.local
+.vercel/
+*.dpapi
+*.log
+__pycache__/
+*.pyc
+.venv/
+supabase/.temp/
+supabase/.branches/
+monitoring/secrets/*
+!monitoring/secrets/.gitkeep
+

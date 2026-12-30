@@ -1,0 +1,100 @@
+# Applying this Blueprint provisions three paid monitoring services and two disks.
+# It is optional; monitoring/compose.yaml can run the same stack on your own host.
+services:
+  - type: web
+    name: marketmitra-api
+    runtime: python
+    plan: free
+    repo: https://github.com/bhargavsarampati/MarketMitra
+    branch: deploy/render-vercel
+    rootDir: backend
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 10 --timeout 120 "hosted:create_app()"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.11
+      - key: FRONTEND_ORIGIN
+        value: https://marketmitra-phi.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: METRICS_TOKEN
+        generateValue: true
+
+  - type: pserv
+    name: marketmitra-blackbox
+    runtime: docker
+    plan: starter
+    region: singapore
+    repo: https://github.com/bhargavsarampati/MarketMitra
+    branch: deploy/render-vercel
+    autoDeployTrigger: "off"
+    dockerfilePath: ./monitoring/blackbox/Dockerfile
+    dockerContext: .
+
+  - type: pserv
+    name: marketmitra-prometheus
+    runtime: docker
+    plan: starter
+    region: singapore
+    repo: https://github.com/bhargavsarampati/MarketMitra
+    branch: deploy/render-vercel
+    autoDeployTrigger: "off"
+    dockerfilePath: ./monitoring/prometheus/Dockerfile
+    dockerContext: .
+    disk:
+      name: prometheus-data
+      mountPath: /prometheus
+      sizeGB: 2
+    envVars:
+      - key: METRICS_TOKEN
+        fromService:
+          type: web
+          name: marketmitra-api
+          envVarKey: METRICS_TOKEN
+      - key: BLACKBOX_ADDRESS
+        fromService:
+          type: pserv
+          name: marketmitra-blackbox
+          property: hostport
+
+  - type: web
+    name: marketmitra-grafana
+    runtime: docker
+    plan: starter
+    region: singapore
+    repo: https://github.com/bhargavsarampati/MarketMitra
+    branch: deploy/render-vercel
+    autoDeployTrigger: "off"
+    dockerfilePath: ./monitoring/grafana/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    disk:
+      name: grafana-data
+      mountPath: /var/lib/grafana
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: GF_SERVER_HTTP_PORT
+        value: "10000"
+      - key: GF_SECURITY_ADMIN_USER
+        value: admin
+      - key: GF_SECURITY_ADMIN_PASSWORD
+        generateValue: true
+      - key: GF_SECURITY_COOKIE_SECURE
+        value: "true"
+      - key: GF_USERS_ALLOW_SIGN_UP
+        value: "false"
+      - key: GF_AUTH_ANONYMOUS_ENABLED
+        value: "false"
+      - key: GF_ANALYTICS_REPORTING_ENABLED
+        value: "false"
+      - key: PROMETHEUS_ADDRESS
+        fromService:
+          type: pserv
+          name: marketmitra-prometheus
+          property: hostport
